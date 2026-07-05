@@ -1,0 +1,130 @@
+@import 'tailwindcss';
+
+/*
+ * FireTail landing design tokens (see design_handoff_firetail_landing/README.md).
+ * `--color-accent` is the single source of truth for every accent-tinted
+ * element; override it (e.g. inline on <LandingPage accent="…">) to re-theme
+ * the whole page.
+ */
+@theme {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Brand */
+  --color-accent: #f08805;
+
+  /* Surfaces */
+  --color-canvas: #071f20; /* page background */
+  --color-canvas-alt: #0a3639; /* alternating sections */
+  --color-inset: #05191a; /* console panels, code blocks, mock cards */
+
+  /* Text */
+  --color-ink: #fafafa; /* headings, key text */
+  --color-body: #a1a1aa; /* body copy */
+  --color-muted: #71717a; /* secondary / labels */
+  --color-faint: #52525b; /* legal, dimmest labels */
+  --color-teal-soft: #b9c6c7; /* muted text over teal cards */
+  --color-teal-mute: #9bb0b1;
+  --color-teal-dim: #8fa3a4;
+
+  /* Status */
+  --color-success: #22c55e;
+  --color-success-soft: #4ade80;
+  --color-warning: #ff8a3d;
+  --color-critical: #f0563a;
+
+  /* Motion */
+  --animate-marquee: marquee 34s linear infinite;
+  --animate-pulse-dot: pulse-dot 1.9s ease-in-out infinite;
+  --animate-glow: glow 6s ease-in-out infinite;
+  --animate-menu-in: menu-in 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-feed-in: feed-in 0.48s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.3;
+      transform: scale(0.78);
+    }
+  }
+  @keyframes glow {
+    0%,
+    100% {
+      opacity: 0.5;
+    }
+    50% {
+      opacity: 0.85;
+    }
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes feed-in {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 28%, transparent);
+    color: #fff;
+  }
+  input::placeholder {
+    color: var(--color-faint);
+  }
+}
+
+/* Accent tints that mix toward white rather than transparent. */
+@utility text-accent-soft {
+  color: color-mix(in srgb, var(--color-accent) 88%, white);
+}
+@utility bg-accent-hover {
+  background-color: color-mix(in srgb, var(--color-accent) 88%, white);
+}
+
+/* Shared card treatments. */
+@utility card-fill {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.02), rgb(255 255 255 / 0));
+}
+@utility shadow-card-lift {
+  box-shadow: 0 24px 50px -26px rgb(0 0 0 / 0.75);
+}
+@utility shadow-console {
+  box-shadow:
+    0 40px 80px -40px rgb(0 0 0 / 0.8),
+    0 0 0 1px rgb(255 255 255 / 0.02) inset;
+}
