@@ -1,4 +1,4 @@
-# FireTail Landing Page — Redesign
+# FireTail Landing Page Redesign
 
 A single-page developer showcase built with **React 19, TypeScript, Tailwind CSS v4 and Vite**, documented here as an example of how I would approach updating [FireTail](https://firetail.ai)'s landing page: Visual intention, reactive, product-led page with a focus on whitespacing, typography, smooth components, motion and a 100/100 Lighthouse Performance score. Written by me but also using Claude Code as a tool to accelerate development, but all started with a design process, intention and a holistic look at the product, the website and a fundamental understanding of the technology that drives it.
 
@@ -47,7 +47,7 @@ src/
 ```
 
 
-I would prefer if you built the website to get a feel for it yourself but if that's too much effort I've also provided a screenshot image preview below.
+I would prefer if you built the website to get a feel for it yourself but it's also available on [Github Pages](https://jonathanbarrett92.github.io/firetail-landing/) and I've also provided a static screenshot image preview below.
 
 <strong>Website Static Image Preview:</strong>
 
